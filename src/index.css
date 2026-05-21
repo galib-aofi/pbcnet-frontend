@@ -1,0 +1,440 @@
+:root {
+  --bg-primary: #05091a;
+  --bg-secondary: #080d22;
+  --bg-card: rgba(8, 16, 38, 0.85);
+  --bg-card-hover: rgba(12, 22, 50, 0.95);
+  --border: rgba(34, 220, 168, 0.1);
+  --border-bright: rgba(34, 220, 168, 0.3);
+  --accent-teal: #22dca8;
+  --accent-teal-dim: rgba(34, 220, 168, 0.12);
+  --accent-teal-glow: rgba(34, 220, 168, 0.25);
+  --accent-purple: #b197fc;
+  --accent-purple-dim: rgba(177, 151, 252, 0.12);
+  --accent-gold: #fbbf24;
+  --accent-salmon: #fb8072;
+  --accent-blue: #60a5fa;
+  --text-primary: #e8eef8;
+  --text-secondary: #94a3b8;
+  --text-muted: #4b5675;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-teal: 0 0 30px rgba(34, 220, 168, 0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent-teal-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-teal); }
+
+/* Selection */
+::selection { background: var(--accent-teal); color: var(--bg-primary); }
+
+/* Shared Layout */
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-alt {
+  background: var(--bg-secondary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  line-height: 1.8;
+  margin-bottom: 56px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+  box-shadow: var(--shadow-teal);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent-teal);
+  color: var(--bg-primary);
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-bright);
+}
+.btn-outline:hover {
+  background: var(--accent-teal-dim);
+  border-color: var(--accent-teal);
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 32px; flex-wrap: wrap; }
+
+.tab {
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: var(--accent-teal-dim);
+  border-color: var(--border-bright);
+  color: var(--accent-teal);
+}
+.tab:hover:not(.active) { color: var(--text-primary); }
+
+/* Grid helpers */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .container { padding: 0 20px; }
+  .section { padding: 72px 0; }
+}
+
+/* Animated grid background */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(34, 220, 168, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 220, 168, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, transparent 10%, black 80%);
+}
+
+/* Glowing orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(34,220,168,0.07) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(177,151,252,0.06) 0%, transparent 70%);
+  bottom: 10%; left: -100px;
+}
+
+/* Metric value style */
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--accent-teal);
+  letter-spacing: -0.02em;
+}
+
+/* Pill/Badge */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--accent-teal-dim);
+  color: var(--accent-teal);
+  border: 1px solid rgba(34,220,168,0.2);
+}
+
+/* Section divider */
+.divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-teal), transparent);
+  margin: 16px 0 48px;
+}
+
+/* Glow text */
+.glow-text {
+  background: linear-gradient(135deg, var(--accent-teal) 0%, #7af3d6 50%, var(--accent-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Table styles */
+table { width: 100%; border-collapse: collapse; }
+thead tr { border-bottom: 1px solid var(--border-bright); }
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+th:hover { color: var(--accent-teal); }
+td {
+  padding: 13px 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+tr:hover td { background: var(--accent-teal-dim); }
+
+/* Animation keyframes */
+@keyframes float-up {
+  0% { transform: translateY(0px); opacity: 0.4; }
+  50% { transform: translateY(-12px); opacity: 0.7; }
+  100% { transform: translateY(0px); opacity: 0.4; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34,220,168,0.15); }
+  50% { box-shadow: 0 0 40px rgba(34,220,168,0.35); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* Global spin animation — used by LiveDemo and PathologyReport */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Recharts customization */
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-default-tooltip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Confidence range slider — cross-browser ─────────────────────────────── */
+/*
+ * Chromium/Safari (WebKit): uses -webkit-slider-thumb
+ * Firefox:                  uses -moz-range-thumb
+ * Both must be present for consistent styled sliders in all browsers.
+ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+/* WebKit / Chromium / Safari */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 0 8px rgba(34, 220, 168, 0.5);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Firefox — required or the slider thumb is invisible/unstyled */
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 8px rgba(34, 220, 168, 0.5);
+  transition: transform 0.2s;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Firefox track */
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+/* Upload drop zone */
+.upload-zone {
+  border: 2px dashed var(--border-bright);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--accent-teal);
+  background: var(--accent-teal-dim);
+}
+
+/* API report clinical note blockquote */
+.clinical-note {
+  border-left: 3px solid var(--accent-purple);
+  padding-left: 16px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* ── Pathology Report / Print styles ──────────────────────────────────────── */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f1428 !important;
+  }
+
+  /*
+   * CRITICAL: Hide ALL direct children of <main> and the <footer>.
+   * Without these rules, window.print() dumps the entire site —
+   * Hero, Architecture, Metrics, etc. — around the report overlay.
+   *
+   * The .report-overlay rule below overrides this for the report div
+   * because .report-overlay (class selector, specificity 0,1,0) beats
+   * main > * (type+child selector, specificity 0,0,2) even with
+   * competing !important declarations.
+   */
+  main > *,
+  footer {
+    display: none !important;
+  }
+
+  /* Un-hide the report overlay so only the report prints */
+  .report-overlay {
+    display: block !important;
+    position: static !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .report-page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Always hide these regardless of specificity order */
+  .rpt-action-bar,
+  nav,
+  .grid-bg,
+  .orb {
+    display: none !important;
+  }
+
+  .rpt-body { padding: 0 20px 20px !important; }
+  .rpt-section { break-inside: avoid; }
+  .rpt-cell-card { break-inside: avoid; }
+  .rpt-findings-table { break-inside: avoid; }
+}
